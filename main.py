@@ -24,6 +24,8 @@ def main() -> None:
     output_dir = Path(os.environ.get("OUTPUT_DIR", "/output"))
     output_dir.mkdir(parents=True, exist_ok=True)
     destination = output_dir / "entry.png"
+    if source.stat().st_size > 1024 * 1024:
+        raise SystemExit("entry picture exceeds the 1 MiB cap")
     shutil.copyfile(source, destination)
     print(f"wrote {destination} ({destination.stat().st_size} bytes)")
 
